@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} | TechNest{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+            <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft">
+                {% with first_image=product.images.first %}
+                    <img
+                        src="{% if first_image %}{{ first_image.display_image }}{% else %}https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&q=80{% endif %}"
+                        alt="{{ product.name }}"
+                        id="main-product-image"
+                        class="aspect-square w-full object-cover"
+                    >
+                {% endwith %}
+            </div>
+            <div class="mt-4 grid grid-cols-4 gap-4 sm:grid-cols-5">
+                {% for image in product.images.all %}
+                    <button type="button" class="gallery-thumb overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1" data-gallery-image="{{ image.display_image }}" data-gallery-alt="{{ image.alt_text|default:product.name }}">
+                        <img src="{{ image.display_image }}" alt="{{ image.alt_text|default:product.name }}" class="aspect-square h-full w-full object-cover">
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-soft sm:p-8">
+            <div class="text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{{ product.parent_category.name }} / {{ product.category.name }}</div>
+            <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-ink">{{ product.name }}</h1>
+            <div class="mt-4 text-3xl font-extrabold text-brand">${{ product.price }}</div>
+            <p class="mt-5 text-base leading-8 text-slate-600">{{ product.short_description }}</p>
+            <div class="mt-6 rounded-3xl bg-slate-50 p-5 text-sm leading-7 text-slate-600">
+                {{ product.description }}
+            </div>
+
+            <form method="post" action="{% url 'store:add_to_cart' product.pk %}" class="mt-8 space-y-4">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'store:cart' %}">
+                <div>
+                    <label for="quantity" class="mb-2 block text-sm font-semibold text-slate-700">Quantity</label>
+                    <input id="quantity" type="number" min="1" name="quantity" value="1" class="w-28 rounded-2xl border border-slate-200 px-4 py-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+                </div>
+                <button type="submit" class="inline-flex w-full items-center justify-center rounded-full bg-ink px-6 py-4 text-sm font-bold text-white transition hover:bg-brand">
+                    Add to Cart
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-slate-400">More to explore</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-ink">Related accessories</h2>
+        </div>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {% include 'store/partials/product_cards.html' with products=related_products %}
+    </div>
+</section>
+{% endblock %}

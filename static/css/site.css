@@ -1,0 +1,17 @@
+body {
+    font-family: "Manrope", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.gallery-thumb.active {
+    border-color: #0f766e;
+    box-shadow: 0 12px 28px rgba(15, 118, 110, 0.18);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+}

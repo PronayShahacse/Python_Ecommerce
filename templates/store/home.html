@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}TechNest | Modern Accessories{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(15,118,110,0.18),_transparent_38%),radial-gradient(circle_at_bottom_right,_rgba(249,115,22,0.18),_transparent_34%)]"></div>
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
+        <div class="relative">
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.3em] text-brand shadow-soft">
+                Curated daily tech carry
+            </div>
+            <h1 class="mt-6 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+                Sleek accessories for phones, laptops, and your everyday digital desk.
+            </h1>
+            <p class="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+                Explore chargers, keyboards, stands, earbuds, hubs, and premium essentials in a storefront designed to look sharp on both mobile and desktop.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="{% url 'store:product_list' %}" class="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:bg-brand">Shop all products</a>
+                <a href="#featured" class="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-brand hover:text-brand">View featured picks</a>
+            </div>
+            <div class="mt-10 grid max-w-xl grid-cols-3 gap-4">
+                <div class="rounded-3xl border border-white/70 bg-white/80 p-5 shadow-soft">
+                    <div class="text-2xl font-extrabold text-ink">50+</div>
+                    <div class="mt-1 text-sm text-slate-600">Accessory styles</div>
+                </div>
+                <div class="rounded-3xl border border-white/70 bg-white/80 p-5 shadow-soft">
+                    <div class="text-2xl font-extrabold text-ink">4K</div>
+                    <div class="mt-1 text-sm text-slate-600">Crisp product imagery</div>
+                </div>
+                <div class="rounded-3xl border border-white/70 bg-white/80 p-5 shadow-soft">
+                    <div class="text-2xl font-extrabold text-ink">1 tap</div>
+                    <div class="mt-1 text-sm text-slate-600">Quick cart flow</div>
+                </div>
+            </div>
+        </div>
+        <div class="relative">
+            <div class="absolute -left-6 top-8 h-24 w-24 rounded-full bg-accent/20 blur-2xl"></div>
+            <div class="absolute -right-6 bottom-8 h-28 w-28 rounded-full bg-brand/20 blur-2xl"></div>
+            <div class="grid gap-4 sm:grid-cols-2">
+                {% for product in featured_products|slice:":4" %}
+                    <a href="{{ product.get_absolute_url }}" class="group overflow-hidden rounded-[2rem] border border-white/70 bg-white/90 p-3 shadow-soft transition duration-300 hover:-translate-y-2">
+                        <div class="aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-slate-100">
+                            <img src="{{ product.primary_image|default:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80' }}" alt="{{ product.name }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="px-2 pb-1 pt-4">
+                            <div class="text-xs font-bold uppercase tracking-[0.22em] text-slate-400">{{ product.parent_category.name }}</div>
+                            <div class="mt-2 text-base font-bold text-ink">{{ product.name }}</div>
+                            <div class="mt-2 text-sm font-semibold text-brand">${{ product.price }}</div>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="rounded-[2rem] bg-ink px-6 py-8 text-white sm:px-10">
+        <div class="grid gap-6 lg:grid-cols-3">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.3em] text-white/60">Why shoppers stay</p>
+                <h2 class="mt-3 text-2xl font-extrabold">A cleaner, faster accessory browsing experience.</h2>
+            </div>
+            <div class="rounded-3xl bg-white/10 p-5">
+                <div class="text-lg font-bold">Real product visuals</div>
+                <p class="mt-2 text-sm leading-7 text-white/75">High-quality imagery and multiple gallery shots keep every product page vivid and trustworthy.</p>
+            </div>
+            <div class="rounded-3xl bg-white/10 p-5">
+                <div class="text-lg font-bold">Category-first navigation</div>
+                <p class="mt-2 text-sm leading-7 text-white/75">Shoppers can jump from broad categories into focused subcategories without friction.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-slate-400">Category spotlight</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-ink">Built for the way people actually browse</h2>
+        </div>
+        <a href="{% url 'store:product_list' %}" class="hidden text-sm font-bold text-brand hover:text-accent sm:inline-flex">Browse everything</a>
+    </div>
+    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {% for category in featured_categories %}
+            <a href="{% url 'store:product_list' %}?category={{ category.slug }}" class="group relative overflow-hidden rounded-[2rem] bg-white p-6 shadow-soft">
+                <div class="absolute inset-0 bg-gradient-to-br from-teal-100 via-white to-orange-50 opacity-90"></div>
+                <div class="relative">
+                    <div class="aspect-[4/3] overflow-hidden rounded-[1.5rem]">
+                        <img src="{{ category.image_url }}" alt="{{ category.name }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    <h3 class="mt-5 text-xl font-extrabold text-ink">{{ category.name }}</h3>
+                    <p class="mt-2 text-sm leading-7 text-slate-600">{{ category.description }}</p>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="featured" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-slate-400">Featured picks</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-ink">Trending tech accessories</h2>
+        </div>
+        <a href="{% url 'store:product_list' %}" class="text-sm font-bold text-brand hover:text-accent">Open catalog</a>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {% include 'store/partials/product_cards.html' with products=featured_products %}
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+        <div class="flex items-end justify-between gap-4">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.3em] text-slate-400">Fresh arrivals</p>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-ink">New in the storefront</h2>
+            </div>
+        </div>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+            {% include 'store/partials/product_cards.html' with products=latest_products %}
+        </div>
+    </div>
+</section>
+{% endblock %}
